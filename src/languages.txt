@@ -1,0 +1,80 @@
+繁體中文|English|हिन्दी|Español|العربية|Français|বাংলা|Português|Indonesia|اردو
+跟隨系統|System|सिस्टम|Sistema|النظام|Système|সিস্টেম|Sistema|Sistem|سسٹم
+語言|Language|भाषा|Idioma|اللغة|Langue|ভাষা|Idioma|Bahasa|زبان
+錄製|Record|रिकॉर्ड|Grabar|تسجيل|Filmer|রেকর্ড|Gravar|Rekam|ریکارڈ
+截圖|Snap|फ़ोटो|Foto|لقطة|Photo|ছবি|Foto|Foto|تصویر
+暫停|Pause|रोकें|Pausa|إيقاف مؤقت|Pause|বিরতি|Pausa|Jeda|وقفہ
+繼續|Resume|जारी|Seguir|استئناف|Reprise|চালু|Retomar|Lanjut|جاری
+停止|Stop|बंद|Parar|إنهاء|Arrêt|শেষ|Parar|Stop|ختم
+全螢幕|Screen|स्क्रीन|Pantalla|الشاشة|Écran|পর্দা|Tela|Layar|سکرین
+自訂區域|Region|क्षेत्र|Área|منطقة|Zone|অঞ্চল|Área|Area|حصہ
+指定視窗|Window|विंडो|Ventana|نافذة|Fenêtre|উইন্ডো|Janela|Jendela|ونڈو
+系統音|Audio|आवाज़|Audio|الصوت|Son|শব্দ|Áudio|Audio|آواز
+麥克風|Mic|माइक|Micro|ميكروفون|Micro|মাইক|Micro|Mik|مائیک
+游標|Cursor|कर्सर|Cursor|المؤشر|Curseur|কার্সর|Cursor|Kursor|کرسر
+設定|Settings|सेटिंग|Ajustes|الإعدادات|Réglages|সেটিংস|Ajustes|Setelan|ترتیبات
+關於 RustCap|About RustCap|परिचय|Acerca de|حول|À propos|পরিচিতি|Sobre|Tentang|تعارف
+RustCap 設定|Settings|सेटिंग|Ajustes|الإعدادات|Réglages|সেটিংস|Ajustes|Setelan|ترتیبات
+資料夾|Folder|फ़ोल्डर|Carpeta|المجلد|Dossier|ফোল্ডার|Pasta|Folder|فولڈر
+最小化|Minimize|छोटा करें|Minimizar|تصغير|Réduire|ছোট করুন|Minimizar|Perkecil|چھوٹا کریں
+關閉|Close|बंद|Cerrar|إغلاق|Fermer|বন্ধ|Fechar|Tutup|بند
+返回|Back|वापस|Volver|رجوع|Retour|ফিরুন|Voltar|Kembali|واپس
+錄影|Video|वीडियो|Vídeo|فيديو|Vidéo|ভিডিও|Vídeo|Video|ویڈیو
+快捷鍵|Hotkeys|शॉर्टकट|Atajos|اختصارات|Raccourcis|শর্টকাট|Atalhos|Pintasan|شارٹ کٹ
+儲存位置|Storage|फ़ोल्डर|Carpeta|التخزين|Stockage|ফোল্ডার|Pasta|Folder|فولڈر
+畫質|Quality|गुणवत्ता|Calidad|الجودة|Qualité|মান|Qualidade|Kualitas|معیار
+省空間|Small|कम|Baja|منخفضة|Éco|কম|Baixa|Hemat|کم
+標準|Normal|सामान्य|Normal|عادية|Normal|সাধারণ|Normal|Normal|عام
+高畫質|High|उच्च|Alta|عالية|Haute|উচ্চ|Alta|Tinggi|اعلیٰ
+極高畫質|Ultra|श्रेष्ठ|Máxima|فائقة|Ultra|সেরা|Máxima|Ultra|بہترین
+影格率|FPS|FPS|FPS|FPS|FPS|FPS|FPS|FPS|FPS
+解析度|Size|आकार|Tamaño|الحجم|Taille|আকার|Tamanho|Ukuran|سائز
+原始尺寸|Native|मूल|Original|أصلي|Original|মূল|Original|Asli|اصل
+優先使用 NVIDIA 硬體加速|Prefer NVIDIA acceleration|NVIDIA त्वरण|Preferir aceleración NVIDIA|تفضيل تسريع NVIDIA|Privilégier NVIDIA|NVIDIA ত্বরণ|Preferir aceleração NVIDIA|Utamakan akselerasi NVIDIA|NVIDIA کو ترجیح دیں
+錄製／停止|Record / stop|रिकॉर्ड / बंद|Grabar / parar|تسجيل / إنهاء|Filmer / arrêter|রেকর্ড / শেষ|Gravar / parar|Rekam / stop|ریکارڈ / ختم
+暫停／繼續|Pause / resume|रोकें / जारी|Pausa / seguir|إيقاف / استئناف|Pause / reprise|বিরতি / চালু|Pausa / retomar|Jeda / lanjut|وقفہ / جاری
+顯示／隱藏|Show / hide|दिखाएँ / छिपाएँ|Ver / ocultar|إظهار / إخفاء|Afficher / masquer|দেখান / লুকান|Mostrar / ocultar|Tampil / sembunyi|دکھائیں / چھپائیں
+影片和截圖的儲存位置|Save videos and screenshots to|वीडियो और फ़ोटो का फ़ोल्डर|Carpeta de vídeos y capturas|مجلد الفيديو واللقطات|Dossier des vidéos et captures|ভিডিও ও ছবির ফোল্ডার|Pasta de vídeos e capturas|Lokasi video dan foto|ویڈیو اور تصاویر کا فولڈر
+瀏覽…|Browse|खोजें|Buscar|تصفح|Choisir|খুঁজুন|Buscar|Pilih|تلاش
+自動建立「錄影」與「截圖」兩個子資料夾。|Videos and images use separate folders.|वीडियो और फ़ोटो अलग फ़ोल्डर में|Vídeos y fotos en carpetas separadas.|مجلدان منفصلان للفيديو والصور|Vidéos et images dans deux dossiers.|ভিডিও ও ছবি আলাদা ফোল্ডারে|Vídeos e fotos em pastas separadas.|Video dan foto di folder terpisah.|ویڈیو اور تصاویر الگ فولڈروں میں
+檔名使用錄製日期與時間。|Filenames include date and time.|नाम में दिनांक और समय|Nombres con fecha y hora.|يتضمن الاسم التاريخ والوقت|Le nom inclut la date et l’heure.|নামে তারিখ ও সময় থাকে|Nomes com data e hora.|Nama berisi tanggal dan waktu.|نام میں تاریخ اور وقت
+恢復預設|Reset|रीसेट|Restaurar|استعادة|Réinitialiser|রিসেট|Restaurar|Atur ulang|بحال
+確定|OK|ठीक|Aceptar|موافق|OK|ঠিক আছে|OK|Simpan|ٹھیک
+快捷鍵不可重複|Duplicate hotkeys|शॉर्टकट दोहराया गया|Atajos repetidos|اختصار مكرر|Doublon de touches|একই শর্টকাট|Atalhos repetidos|Pintasan ganda|ایک ہی شارٹ کٹ
+請選擇完整路徑|Use a full path|पूरा पथ चुनें|Ruta completa|اختر المسار الكامل|Chemin complet requis|পুরো পথ দিন|Caminho completo|Pilih jalur lengkap|مکمل راستہ دیں
+錄影完成|Recording saved|वीडियो सहेजा गया|Vídeo guardado|تم حفظ الفيديو|Vidéo enregistrée|ভিডিও সংরক্ষিত|Vídeo salvo|Video disimpan|ویڈیو محفوظ
+播放影片|Play|चलाएँ|Ver|تشغيل|Lire|চালান|Reproduzir|Putar|چلائیں
+開啟圖片|View|देखें|Ver|عرض|Voir|দেখুন|Ver|Lihat|دیکھیں
+開啟資料夾|Folder|फ़ोल्डर|Carpeta|المجلد|Dossier|ফোল্ডার|Pasta|Folder|فولڈر
+儲存中|Saving|सहेजना|Guardando|حفظ|En cours|সংরক্ষণ|Salvando|Menyimpan|محفوظ
+準備中|Ready…|तैयारी|Inicio…|تجهيز|Début…|প্রস্তুতি|Início…|Siap…|تیاری
+已儲存 PNG 並複製到剪貼簿|PNG saved and copied|चित्र सहेजा और कॉपी किया|PNG guardado y copiado|تم حفظ الصورة ونسخها|PNG enregistré et copié|ছবি সংরক্ষিত ও কপি হয়েছে|PNG salvo e copiado|PNG disimpan dan disalin|تصویر محفوظ اور نقل ہوئی
+PNG 已儲存，剪貼簿忙碌|PNG saved. Clipboard busy.|चित्र सहेजा गया। क्लिपबोर्ड व्यस्त|PNG guardado. Portapapeles ocupado.|تم الحفظ والحافظة مشغولة|PNG enregistré. Presse-papiers occupé.|ছবি সংরক্ষিত। ক্লিপবোর্ড ব্যস্ত|PNG salvo. Área de transferência ocupada.|PNG disimpan. Papan klip sibuk.|تصویر محفوظ۔ کلپ بورڈ مصروف
+開始錄影|Start|शुरू|Iniciar|بدء|Démarrer|শুরু|Iniciar|Mulai|شروع
+取消|Cancel|रद्द|Cancelar|إلغاء|Annuler|বাতিল|Cancelar|Batal|منسوخ
+快捷鍵衝突|Hotkey conflict|शॉर्टकट टकराव|Atajo ocupado|تعارض الاختصارات|Conflit de touches|শর্টকাট সংঘাত|Conflito de atalhos|Konflik pintasan|شارٹ کٹ کا ٹکراؤ
+拖曳選取範圍，Esc 取消|Drag to select · Esc to cancel|खींचकर चुनें|Arrastra para elegir · Esc cancela|اسحب للتحديد|Glisser pour choisir · Échap pour annuler|টেনে বাছুন|Arraste para selecionar · Esc cancela|Seret untuk memilih · Esc batal|کھینچ کر چنیں
+點選目標視窗，Esc 取消|Click a window · Esc to cancel|विंडो चुनें|Elige ventana · Esc cancela|اختر نافذة|Choisir une fenêtre · Échap pour annuler|উইন্ডো বাছুন|Escolha uma janela · Esc cancela|Pilih jendela · Esc batal|ونڈو منتخب کریں
+放開完成，Esc 取消|Release to finish · Esc to cancel|पूरा करने के लिए छोड़ें|Suelta para terminar · Esc cancela|أفلت للإنهاء|Relâcher pour terminer · Échap pour annuler|শেষ করতে ছাড়ুন|Solte para concluir · Esc cancela|Lepas untuk selesai · Esc batal|مکمل کرنے کے لیے چھوڑیں
+請重新選取範圍，Esc 取消|Select again · Esc to cancel|फिर चुनें|Elige de nuevo · Esc cancela|حدد مجددا|Resélectionner · Échap pour annuler|আবার বাছুন|Selecione de novo · Esc cancela|Pilih ulang · Esc batal|دوبارہ چنیں
+工具列將隱藏|Toolbar hidden. Stop via tray or|रोकने का शॉर्टकट|Barra oculta. Para detener|اختصار الإيقاف|Barre masquée. Pour arrêter|থামানোর শর্টকাট|Barra oculta. Para parar|Bilah disembunyikan. Berhenti|روکنے کی کلید
+儲存設定失敗|Cannot save settings|सेटिंग नहीं सहेजी गई|Error al guardar ajustes|تعذر حفظ الإعدادات|Échec de sauvegarde|সেটিংস সংরক্ষণ ব্যর্থ|Erro ao salvar ajustes|Gagal menyimpan setelan|ترتیبات محفوظ نہیں ہوئیں
+無法啟用選取遮罩|Selection unavailable|चयन उपलब्ध नहीं|Selección no disponible|التحديد غير متاح|Sélection indisponible|নির্বাচন সম্ভব নয়|Seleção indisponível|Pilihan tidak tersedia|انتخاب ممکن نہیں
+擷取失敗|Capture failed|कैप्चर विफल|Error de captura|فشل الالتقاط|Échec de capture|ক্যাপচার ব্যর্থ|Falha na captura|Gagal menangkap|کیپچر ناکام
+錄影程序意外中止|Recording interrupted|रिकॉर्डिंग बाधित|Grabación interrumpida|توقف التسجيل|Enregistrement interrompu|রেকর্ড বন্ধ হয়েছে|Gravação interrompida|Rekaman terputus|ریکارڈنگ رک گئی
+找不到音訊裝置|No audio device|ऑडियो उपकरण नहीं मिला|Sin dispositivo de audio|لا يوجد جهاز صوت|Aucun périphérique audio|অডিও ডিভাইস নেই|Sem dispositivo de áudio|Perangkat audio tidak ada|آڈیو آلہ نہیں ملا
+寫入影片失敗|Video write failed|वीडियो सहेजना विफल|Error al guardar vídeo|فشل حفظ الفيديو|Échec d’écriture vidéo|ভিডিও লেখা ব্যর্থ|Erro ao salvar vídeo|Gagal menyimpan video|ویڈیو محفوظ نہیں ہوئی
+寫入聲音失敗|Audio write failed|ऑडियो लिखना विफल|Error de audio|فشل حفظ الصوت|Échec audio|অডিও লেখা ব্যর্থ|Falha de áudio|Gagal menulis audio|آواز محفوظ نہیں ہوئی
+無法顯示錄影範圍框線|No recording border|सीमा उपलब्ध नहीं|Sin borde de grabación|الإطار غير متاح|Cadre indisponible|সীমানা নেই|Sem borda|Bingkai tidak tersedia|حد دستیاب نہیں
+無法排除工具列且系統匣不可用|Cannot hide toolbar or access tray|टूलबार छिपाना असंभव|No se puede ocultar la barra|تعذر إخفاء الشريط|Impossible de masquer la barre|টুলবার লুকানো যায়নি|Barra não pode ser ocultada|Bilah tidak bisa disembunyikan|ٹول بار چھپ نہیں سکا
+視窗已關閉、最小化或改變大小|Window closed, minimized or resized|विंडो बदल गई|Ventana cerrada o modificada|تغيرت النافذة|Fenêtre fermée ou modifiée|উইন্ডো বদলেছে|Janela fechada ou alterada|Jendela berubah|ونڈو بدل گئی
+此視窗不支援擷取|Cannot capture this window|विंडो कैप्चर असमर्थित|Ventana no compatible|تعذر التقاط النافذة|Fenêtre incompatible|উইন্ডো সমর্থিত নয়|Janela incompatível|Jendela tidak didukung|ونڈو کیپچر ممکن نہیں
+無法開啟 MP4 編碼器或輸出檔案|Cannot open MP4 encoder or file|वीडियो खोलना विफल|No se puede abrir MP4|تعذر فتح الفيديو|Ouverture MP4 impossible|ভিডিও খোলা যায়নি|Erro ao abrir MP4|Gagal membuka MP4|ویڈیو نہیں کھلی
+MP4 寫入失敗，請檢查磁碟空間|Write failed. Check disk space.|डिस्क स्थान जाँचें|Comprueba el espacio en disco|تحقق من مساحة القرص|Vérifier l’espace disque|ডিস্কে স্থান দেখুন|Verifique o espaço em disco|Periksa ruang penyimpanan|ڈسک کی جگہ دیکھیں
+已保留錄影片段|Partial file|आंशिक फ़ाइल|Archivo parcial|ملف جزئي|Fichier partiel|আংশিক ফাইল|Arquivo parcial|File sebagian|جزوی فائل
+檔名已存在，影片暫存於|File exists. Temp file|अस्थायी फ़ाइल|Archivo temporal|ملف مؤقت|Fichier temporaire|অস্থায়ী ফাইল|Arquivo temporário|File sementara|عارضی فائل
+範圍大小無效|Invalid region|अमान्य क्षेत्र|Área inválida|منطقة غير صالحة|Zone invalide|অবৈধ অঞ্চল|Área inválida|Area tidak valid|غلط حصہ
+無法建立畫面緩衝區|Frame buffer unavailable|बफ़र उपलब्ध नहीं|Búfer no disponible|الذاكرة غير متاحة|Tampon indisponible|বাফার নেই|Buffer indisponível|Buffer tidak tersedia|بفر دستیاب نہیں
+無法產生檔名|Cannot create filename|फ़ाइल नाम त्रुटि|Error de nombre|خطأ في اسم الملف|Nom indisponible|ফাইল নাম ত্রুটি|Erro de nome|Nama file gagal|فائل نام غلط
+音訊裝置不支援浮點格式|Unsupported audio format|ऑडियो प्रारूप असमर्थित|Formato no compatible|تنسيق صوت غير مدعوم|Format non pris en charge|অডিও বিন্যাস অসমর্থিত|Formato incompatível|Format tidak didukung|آواز کی قسم ناموافق
+錄音裝置中斷|Audio disconnected|ऑडियो बाधित|Audio desconectado|انقطع الصوت|Audio déconnecté|অডিও বিচ্ছিন্ন|Áudio desconectado|Audio terputus|آواز منقطع

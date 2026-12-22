@@ -1,0 +1,80 @@
+繁體中文|English||Español||Français||Português|Indonesia|
+跟隨系統|System||Sistema||Système||Sistema|Sistem|
+語言|Language||Idioma||Langue||Idioma|Bahasa|
+錄製|Record||Grabar||Filmer||Gravar|Rekam|
+截圖|Snap||Foto||Photo||Foto|Foto|
+暫停|Pause||Pausa| |Pause||Pausa|Jeda|
+繼續|Resume||Seguir||Reprise||Retomar|Lanjut|
+停止|Stop||Parar||Arrêt||Parar|Stop|
+全螢幕|Screen||Pantalla||Écran||Tela|Layar|
+自訂區域|Region||Área||Zone||Área|Area|
+指定視窗|Window||Ventana||Fenêtre||Janela|Jendela|
+系統音|Audio||Audio||Son||Áudio|Audio|
+麥克風|Mic||Micro||Micro||Micro|Mik|
+游標|Cursor||Cursor||Curseur||Cursor|Kursor|
+設定|Settings||Ajustes||Réglages||Ajustes|Setelan|
+關於 RustCap|About RustCap||Acerca de||À propos||Sobre|Tentang|
+RustCap 設定|Settings||Ajustes||Réglages||Ajustes|Setelan|
+資料夾|Folder||Carpeta||Dossier||Pasta|Folder|
+最小化|Minimize| |Minimizar||Réduire| |Minimizar|Perkecil| 
+關閉|Close||Cerrar||Fermer||Fechar|Tutup|
+返回|Back||Volver||Retour||Voltar|Kembali|
+錄影|Video||Vídeo||Vidéo||Vídeo|Video|
+快捷鍵|Hotkeys||Atajos||Raccourcis||Atalhos|Pintasan| 
+儲存位置|Storage||Carpeta||Stockage||Pasta|Folder|
+畫質|Quality||Calidad||Qualité||Qualidade|Kualitas|
+省空間|Small||Baja||Éco||Baixa|Hemat|
+標準|Normal||Normal||Normal||Normal|Normal|
+高畫質|High||Alta||Haute||Alta|Tinggi|
+極高畫質|Ultra||Máxima||Ultra||Máxima|Ultra|
+影格率|FPS|FPS|FPS|FPS|FPS|FPS|FPS|FPS|FPS
+解析度|Size||Tamaño||Taille||Tamanho|Ukuran|
+原始尺寸|Native||Original||Original||Original|Asli|
+優先使用 NVIDIA 硬體加速|Prefer NVIDIA acceleration|NVIDIA |Preferir aceleración NVIDIA|NVIDIA  |Privilégier NVIDIA|NVIDIA |Preferir aceleração NVIDIA|Utamakan akselerasi NVIDIA|   NVIDIA
+錄製／停止|Record / stop| / |Grabar / parar| / |Filmer / arrêter| / |Gravar / parar|Rekam / stop| / 
+暫停／繼續|Pause / resume| / |Pausa / seguir| / |Pause / reprise| / |Pausa / retomar|Jeda / lanjut| / 
+顯示／隱藏|Show / hide| / |Ver / ocultar| / |Afficher / masquer| / |Mostrar / ocultar|Tampil / sembunyi| / 
+影片和截圖的儲存位置|Save videos and screenshots to|    |Carpeta de vídeos y capturas|  |Dossier des vidéos et captures|   |Pasta de vídeos e capturas|Lokasi video dan foto|    
+瀏覽…|Browse||Buscar||Choisir||Buscar|Pilih|
+自動建立「錄影」與「截圖」兩個子資料夾。|Videos and images use separate folders.|     |Vídeos y fotos en carpetas separadas.|   |Vidéos et images dans deux dossiers.|    |Vídeos e fotos em pastas separadas.|Video dan foto di folder terpisah.|     
+檔名使用錄製日期與時間。|Filenames include date and time.|    |Nombres con fecha y hora.|   |Le nom inclut la date et l’heure.|    |Nomes com data e hora.|Nama berisi tanggal dan waktu.|    
+恢復預設|Reset||Restaurar||Réinitialiser||Restaurar|Atur ulang|
+確定|OK||Aceptar||OK| |OK|Simpan|
+快捷鍵不可重複|Duplicate hotkeys|  |Atajos repetidos| |Doublon de touches| |Atalhos repetidos|Pintasan ganda|   
+請選擇完整路徑|Use a full path|  |Ruta completa|  |Chemin complet requis|  |Caminho completo|Pilih jalur lengkap|  
+錄影完成|Recording saved|  |Vídeo guardado|  |Vidéo enregistrée| |Vídeo salvo|Video disimpan| 
+播放影片|Play||Ver||Lire||Reproduzir|Putar|
+開啟圖片|View||Ver||Voir||Ver|Lihat|
+開啟資料夾|Folder||Carpeta||Dossier||Pasta|Folder|
+儲存中|Saving||Guardando||En cours||Salvando|Menyimpan|
+準備中|Ready…||Inicio…||Début…||Início…|Siap…|
+已儲存 PNG 並複製到剪貼簿|PNG saved and copied|    |PNG guardado y copiado|   |PNG enregistré et copié|    |PNG salvo e copiado|PNG disimpan dan disalin|    
+PNG 已儲存，剪貼簿忙碌|PNG saved. Clipboard busy.|    |PNG guardado. Portapapeles ocupado.|   |PNG enregistré. Presse-papiers occupé.|   |PNG salvo. Área de transferência ocupada.|PNG disimpan. Papan klip sibuk.|    
+開始錄影|Start||Iniciar||Démarrer||Iniciar|Mulai|
+取消|Cancel||Cancelar||Annuler||Cancelar|Batal|
+快捷鍵衝突|Hotkey conflict| |Atajo ocupado| |Conflit de touches| |Conflito de atalhos|Konflik pintasan|   
+拖曳選取範圍，Esc 取消|Drag to select · Esc to cancel| |Arrastra para elegir · Esc cancela| |Glisser pour choisir · Échap pour annuler| |Arraste para selecionar · Esc cancela|Seret untuk memilih · Esc batal|  
+點選目標視窗，Esc 取消|Click a window · Esc to cancel| |Elige ventana · Esc cancela| |Choisir une fenêtre · Échap pour annuler| |Escolha uma janela · Esc cancela|Pilih jendela · Esc batal|  
+放開完成，Esc 取消|Release to finish · Esc to cancel|    |Suelta para terminar · Esc cancela| |Relâcher pour terminer · Échap pour annuler|  |Solte para concluir · Esc cancela|Lepas untuk selesai · Esc batal|    
+請重新選取範圍，Esc 取消|Select again · Esc to cancel| |Elige de nuevo · Esc cancela| |Resélectionner · Échap pour annuler| |Selecione de novo · Esc cancela|Pilih ulang · Esc batal| 
+工具列將隱藏|Toolbar hidden. Stop via tray or|  |Barra oculta. Para detener| |Barre masquée. Pour arrêter| |Barra oculta. Para parar|Bilah disembunyikan. Berhenti|  
+儲存設定失敗|Cannot save settings|   |Error al guardar ajustes|  |Échec de sauvegarde|  |Erro ao salvar ajustes|Gagal menyimpan setelan|   
+無法啟用選取遮罩|Selection unavailable|  |Selección no disponible|  |Sélection indisponible|  |Seleção indisponível|Pilihan tidak tersedia|  
+擷取失敗|Capture failed| |Error de captura| |Échec de capture| |Falha na captura|Gagal menangkap| 
+錄影程序意外中止|Recording interrupted| |Grabación interrumpida| |Enregistrement interrompu|  |Gravação interrompida|Rekaman terputus|  
+找不到音訊裝置|No audio device|   |Sin dispositivo de audio|   |Aucun périphérique audio|  |Sem dispositivo de áudio|Perangkat audio tidak ada|   
+寫入影片失敗|Video write failed|  |Error al guardar vídeo|  |Échec d’écriture vidéo|  |Erro ao salvar vídeo|Gagal menyimpan video|   
+寫入聲音失敗|Audio write failed|  |Error de audio|  |Échec audio|  |Falha de áudio|Gagal menulis audio|   
+無法顯示錄影範圍框線|No recording border|  |Sin borde de grabación|  |Cadre indisponible| |Sem borda|Bingkai tidak tersedia|  
+無法排除工具列且系統匣不可用|Cannot hide toolbar or access tray|  |No se puede ocultar la barra|  |Impossible de masquer la barre|  |Barra não pode ser ocultada|Bilah tidak bisa disembunyikan|    
+視窗已關閉、最小化或改變大小|Window closed, minimized or resized|  |Ventana cerrada o modificada| |Fenêtre fermée ou modifiée| |Janela fechada ou alterada|Jendela berubah|  
+此視窗不支援擷取|Cannot capture this window|  |Ventana no compatible|  |Fenêtre incompatible|  |Janela incompatível|Jendela tidak didukung|   
+無法開啟 MP4 編碼器或輸出檔案|Cannot open MP4 encoder or file|  |No se puede abrir MP4|  |Ouverture MP4 impossible|  |Erro ao abrir MP4|Gagal membuka MP4|  
+MP4 寫入失敗，請檢查磁碟空間|Write failed. Check disk space.|  |Comprueba el espacio en disco|   |Vérifier l’espace disque|  |Verifique o espaço em disco|Periksa ruang penyimpanan|   
+已保留錄影片段|Partial file| |Archivo parcial| |Fichier partiel| |Arquivo parcial|File sebagian| 
+檔名已存在，影片暫存於|File exists. Temp file| |Archivo temporal| |Fichier temporaire| |Arquivo temporário|File sementara| 
+範圍大小無效|Invalid region| |Área inválida|  |Zone invalide| |Área inválida|Area tidak valid| 
+無法建立畫面緩衝區|Frame buffer unavailable|  |Búfer no disponible|  |Tampon indisponible| |Buffer indisponível|Buffer tidak tersedia|  
+無法產生檔名|Cannot create filename|  |Error de nombre|   |Nom indisponible|  |Erro de nome|Nama file gagal|  
+音訊裝置不支援浮點格式|Unsupported audio format|  |Formato no compatible|   |Format non pris en charge|  |Formato incompatível|Format tidak didukung|   
+錄音裝置中斷|Audio disconnected| |Audio desconectado| |Audio déconnecté| |Áudio desconectado|Audio terputus| 

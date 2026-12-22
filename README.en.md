@@ -1,0 +1,34 @@
+# RustCap
+
+A compact Windows 11 x64 screen recorder by HTMLExamShop. Record a screen, region or window to MP4, or save a PNG and copy it to the clipboard.
+
+[Download RustCap.exe · v0.1.0 Beta](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap.exe) · [繁體中文](README.md) · [Third-party components](THIRD_PARTY.md)
+
+![RustCap toolbar](docs/english.png)
+
+## Quick start
+
+Download the standalone executable from [Releases](https://github.com/HTMLExamShop/RustCap/releases). The beta is unsigned. Check the SHA-256 digest with PowerShell using `Get-FileHash .\RustCap.exe` and compare it with SHA256SUMS.txt.
+
+1. Choose the main screen, drag a region, or click a window. Esc cancels selection.
+2. Toggle system audio, microphone and cursor independently.
+3. Press Record, then Stop. Files go to the RustCap folder under Videos by default.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+F9 | Record or stop |
+| Ctrl+F10 | Pause or resume |
+| Ctrl+F11 | Capture a screenshot while idle |
+| Ctrl+F12 | Show or hide the controls |
+
+Drag the six-dot grip to move the toolbar. The tray menu can also stop recording. Settings offers ten languages and follows the Windows display language by default. Unsupported languages fall back to English. Press OK to save or Esc to discard changes. Preferences are stored in `%LOCALAPPDATA%\RustCap\settings.json`.
+
+## Build
+
+Install Rust stable for x64 MSVC, Visual Studio 2022 C++ Build Tools with vcpkg and the Windows SDK, Git and PowerShell 7. Run `./build.ps1` from the project root. The first build downloads dependencies. The output is `target/release/RustCap.exe`. Run `RustCap.exe --self-test sample.mp4` with an unused filename to generate a synthetic clip without capturing your desktop.
+
+## Beta limitations
+
+Window capture can be blank with protected or hardware-accelerated content. Minimizing, resizing or closing the target window stops recording. Audio uses default WASAPI float devices. Test a short clip first. Long sessions, device changes and clean Windows installations need more testing.
+
+RustCap is distributed under [GPLv3](LICENSE).
