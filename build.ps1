@@ -8,6 +8,8 @@ if (!$vcpkg) {
 }
 & $vcpkg install --triplet x64-rustcap --overlay-triplets=triplets --x-install-root=target/static
 if ($LASTEXITCODE) { throw 'vcpkg failed' }
+python -B tools/license_check.py
+if ($LASTEXITCODE) { throw 'License or inventory check failed' }
 cargo test --locked --release
 if ($LASTEXITCODE) { throw 'Tests failed' }
 cargo build --locked --release

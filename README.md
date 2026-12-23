@@ -20,9 +20,15 @@ Windows 11 x64 螢幕錄影與截圖工具。由 HTML 考題小舖開發，採�
 - Ctrl+F9 開始或停止，Ctrl+F10 暫停與繼續，Ctrl+F11 待機截圖，Ctrl+F12 顯示或隱藏。可改 F1 到 F12。右鍵點系統匣圖示可以停止。
 - 先錄短片檢查聲音與畫面。硬體加速優先嘗試 NVIDIA NVENC，初始化失敗改用 x264。沒有啟用收音時不建立音軌。
 
+## 授權與相依套件
+
+[軟體物料清單（SBOM）](licenses/RustCap.cdx.json) · [第三方授權包](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap-notices.zip) · [驗證流程](licenses/README.md)
+
+執行 build.ps1 時會自動檢查授權及相依套件清單，未通過就停止建置。舊版標籤保留原始建置方式，請使用 main 分支取得檢查工具。
+
 ## 建置
 
-在 Windows 11 安裝 Rust stable MSVC、Visual Studio 2022 C++ Build Tools（含 vcpkg）、Windows SDK 和 Git。以 PowerShell 7 執行 `./build.ps1`。首次建置會下載並編譯原生相依套件，需較長時間。輸出位於 `target/release/RustCap.exe`。
+在 Windows 11 安裝 Rust stable MSVC、Visual Studio 2022 C++ Build Tools（含 vcpkg）、Windows SDK、Python 3.11 以上版本和 Git。以 PowerShell 7 執行 `./build.ps1`。首次建置會下載並編譯原生相依套件，需較長時間。輸出位於 `target/release/RustCap.exe`。
 
 版本由 Cargo.lock 和 vcpkg.json 的基準鎖定，FFmpeg 及 x264 靜態連結，使用靜態 MSVC 執行階段。執行時不呼叫外部 ffmpeg.exe。
 用 `RustCap.exe --self-test 新檔名.mp4` 可在不擷取桌面與音訊裝置的情況下產生兩秒測試影片。

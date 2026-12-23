@@ -23,9 +23,13 @@ Download the standalone executable from [Releases](https://github.com/HTMLExamSh
 
 Drag the six-dot grip to move the toolbar. The tray menu can also stop recording. Settings offers ten languages and follows the Windows display language by default. Unsupported languages fall back to English. Press OK to save or Esc to discard changes. Preferences are stored in `%LOCALAPPDATA%\RustCap\settings.json`.
 
+## Inventory and notices
+
+[SBOM](licenses/RustCap.cdx.json) · [License checks and notices](licenses/README.md). The main branch checks dependencies automatically in build.ps1. The original beta tag retains its initial build script.
+
 ## Build
 
-Install Rust stable for x64 MSVC, Visual Studio 2022 C++ Build Tools with vcpkg and the Windows SDK, Git and PowerShell 7. Run `./build.ps1` from the project root. The first build downloads dependencies. The output is `target/release/RustCap.exe`. Run `RustCap.exe --self-test sample.mp4` with an unused filename to generate a synthetic clip without capturing your desktop.
+Install Rust stable for x64 MSVC, Visual Studio 2022 C++ Build Tools with vcpkg and the Windows SDK, Git, Python 3.11+ and PowerShell 7. Run `./build.ps1` from the project root. The first build downloads dependencies. The output is `target/release/RustCap.exe`. Run `RustCap.exe --self-test sample.mp4` with an unused filename to generate a synthetic clip without capturing your desktop.
 
 ## Beta limitations
 

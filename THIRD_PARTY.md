@@ -11,3 +11,7 @@ The [beta release](https://github.com/HTMLExamShop/RustCap/releases/tag/v0.1.0-b
 - Labels.ttf is derived from the Noto Project fonts. See [Arabic](design/Arabic-OFL.txt), [Bengali](design/Bengali-OFL.txt) and [Devanagari](design/Devanagari-OFL.txt) for SIL Open Font License notices. The font also embeds the notices. The generator is in design/build_labels.py.
 - Country flags are from [Flagpedia / FlagCDN](https://flagpedia.net/download/api). Flags are visual shortcuts for languages.
 - RustCap and HTMLExamShop artwork is included by the project author.
+
+## Supplement for v0.1.0-beta.1
+
+See [the dependency inventory and additional notices](licenses/README.md). The supplementary archive includes licenses for all 137 Windows-target Cargo packages, vcpkg notices, and the bundled font notices. The original dependencies archive remains available unchanged.
