@@ -37,57 +37,61 @@ static int stream(Media *m, AVCodecContext *c, AVStream **s) {
   return avcodec_parameters_from_context((*s)->codecpar, c);
 }
 Media *begin_mp4(const char *path, int w, int h, int ow, int oh, int fps, int q,
-                 int gpu, int audio) {
+                 int gpu, int audio, int audio_only) {
   Media *m = calloc(1, sizeof(Media));
   if (!m)
     return NULL;
-  if (avformat_alloc_output_context2(&m->out, NULL, "mp4", path) < 0)
+  if (avformat_alloc_output_context2(&m->out, NULL, audio_only ? "ipod" : "mp4", path) < 0)
     goto fail;
   m->pkt = av_packet_alloc();
-  m->frame = av_frame_alloc();
-  if (!m->pkt || !m->frame)
+  if (!m->pkt || (audio_only && !audio))
     goto fail;
-  for (int i = gpu; i >= 0; i--) {
-    const AVCodec *codec =
-        avcodec_find_encoder_by_name(i ? "h264_nvenc" : "libx264");
-    if (!codec)
-      continue;
-    AVCodecContext *v = m->v = avcodec_alloc_context3(codec);
-    if (!v)
+  if (!audio_only) {
+    m->frame = av_frame_alloc();
+    if (!m->frame)
       goto fail;
-    v->width = ow;
-    v->height = oh;
-    v->pix_fmt = AV_PIX_FMT_YUV420P;
-    v->time_base = (AVRational){1, 90000};
-    v->framerate = (AVRational){fps, 1};
-    v->gop_size = fps * 2;
-    v->max_b_frames = 0;
-    v->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
-    if (i) {
-      av_opt_set(v->priv_data, "rc", "constqp", 0);
-      av_opt_set_int(v->priv_data, "qp", q, 0);
-    } else {
-      av_opt_set(v->priv_data, "preset", "veryfast", 0);
-      av_opt_set(v->priv_data, "tune", "zerolatency", 0);
-      av_opt_set_double(v->priv_data, "crf", q, 0);
+    for (int i = gpu; i >= 0; i--) {
+      const AVCodec *codec =
+          avcodec_find_encoder_by_name(i ? "h264_nvenc" : "libx264");
+      if (!codec)
+        continue;
+      AVCodecContext *v = m->v = avcodec_alloc_context3(codec);
+      if (!v)
+        goto fail;
+      v->width = ow;
+      v->height = oh;
+      v->pix_fmt = AV_PIX_FMT_YUV420P;
+      v->time_base = (AVRational){1, 90000};
+      v->framerate = (AVRational){fps, 1};
+      v->gop_size = fps * 2;
+      v->max_b_frames = 0;
+      v->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+      if (i) {
+        av_opt_set(v->priv_data, "rc", "constqp", 0);
+        av_opt_set_int(v->priv_data, "qp", q, 0);
+      } else {
+        av_opt_set(v->priv_data, "preset", "veryfast", 0);
+        av_opt_set(v->priv_data, "tune", "zerolatency", 0);
+        av_opt_set_double(v->priv_data, "crf", q, 0);
+      }
+      if (avcodec_open2(v, codec, NULL) >= 0)
+        break;
+      avcodec_free_context(&m->v);
     }
-    if (avcodec_open2(v, codec, NULL) >= 0)
-      break;
-    avcodec_free_context(&m->v);
+    if (!m->v || stream(m, m->v, &m->vs) < 0)
+      goto fail;
+    m->vs->avg_frame_rate = m->v->framerate;
+    av_dict_set(&m->vs->metadata, "handler_name", m->v->codec->name, 0);
+    m->stride = w * 4;
+    m->src_h = h;
+    m->scale = sws_getContext(w, h, AV_PIX_FMT_BGRA, ow, oh, AV_PIX_FMT_YUV420P,
+                              SWS_BILINEAR, NULL, NULL, NULL);
+    m->frame->width = ow;
+    m->frame->height = oh;
+    m->frame->format = AV_PIX_FMT_YUV420P;
+    if (!m->scale || av_frame_get_buffer(m->frame, 32) < 0)
+      goto fail;
   }
-  if (!m->v || stream(m, m->v, &m->vs) < 0)
-    goto fail;
-  m->vs->avg_frame_rate = m->v->framerate;
-  av_dict_set(&m->vs->metadata, "handler_name", m->v->codec->name, 0);
-  m->stride = w * 4;
-  m->src_h = h;
-  m->scale = sws_getContext(w, h, AV_PIX_FMT_BGRA, ow, oh, AV_PIX_FMT_YUV420P,
-                            SWS_BILINEAR, NULL, NULL, NULL);
-  m->frame->width = ow;
-  m->frame->height = oh;
-  m->frame->format = AV_PIX_FMT_YUV420P;
-  if (!m->scale || av_frame_get_buffer(m->frame, 32) < 0)
-    goto fail;
   if (audio) {
     const AVCodec *ac = avcodec_find_encoder_by_name("aac");
     if (!ac)
@@ -154,7 +158,7 @@ int sound(Media *m, const float *data, int64_t pts) {
   return push(m, m->a, m->as, f);
 }
 int end_mp4(Media *m) {
-  int r = push(m, m->v, m->vs, NULL);
+  int r = m->v ? push(m, m->v, m->vs, NULL) : 0;
   if (m->a && push(m, m->a, m->as, NULL) < 0)
     r = -1;
   if (av_write_trailer(m->out) < 0 || avio_closep(&m->out->pb) < 0)

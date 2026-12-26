@@ -1,8 +1,8 @@
 # RustCap
 
-Windows 11 x64 螢幕錄影與截圖工具。由 HTML 考題小舖開發，採用 Rust、FFmpeg 與 GPLv3 授權。
+Windows 11 x64 螢幕錄影、錄音與截圖工具。由 HTML 考題小舖開發，採用 Rust、FFmpeg 與 GPLv3 授權。
 
-[下載 RustCap.exe（v0.1.0 Beta）](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap.exe) · [English](README.en.md) · [第三方元件](THIRD_PARTY.md)
+[下載 RustCap.exe（v0.1.0 Beta 2）](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap.exe) · [English](README.en.md) · [第三方元件](THIRD_PARTY.md)
 
 ![RustCap 工具列](docs/toolbar.png)
 
@@ -12,17 +12,21 @@ Windows 11 x64 螢幕錄影與截圖工具。由 HTML 考題小舖開發，採�
 2. 選擇是否錄下系統音、麥克風與游標。
 3. 按紅色錄製鍵開始，再按停止即可儲存 MP4。
 
+## 僅錄音
+
+在計時器下方選「僅錄音」，開啟系統音、麥克風或兩者，按「錄音」開始。可用 Ctrl+F10 暫停或繼續、Ctrl+F9 停止。音訊以 M4A（AAC，48 kHz，雙聲道）存入共用位置下的「錄音」資料夾。此模式不擷取畫面，截圖與游標控制停用。按右上角的 ⓘ 可前往 GitHub 專案。
+
 ## 操作
 
 - 從計時器下方選擇主螢幕、自訂區域或指定視窗。自訂區域可拖曳框選，放開後保留藍白框線。框線位於選區外側，不攔截點擊。停止錄影後框線自動消失，保留選區，下次錄影時重新顯示。指定視窗時，游標下的視窗會保持原亮度並顯示藍框，其餘區域變暗。按一下選取，Esc 取消。按住頂端六點握把附近的空白區域的任一位置，即可移動工具列或設定視窗。待機及錄影時也可拖曳計時器。
 - 系統聲音、麥克風與游標可獨立開關。游標設定同時適用於 PNG 和影片。截圖會取代剪貼簿內容。
-- 預設儲存至 Windows「影片」下的 RustCap，分為「錄影」與「截圖」。設定可填入其他絕對路徑。設定檔在 %LOCALAPPDATA%\RustCap\settings.json。
+- 預設儲存至 Windows「影片」下的 RustCap，分為「錄影」、「錄音」與「截圖」。設定可填入其他絕對路徑。設定檔在 %LOCALAPPDATA%\RustCap\settings.json。
 - Ctrl+F9 開始或停止，Ctrl+F10 暫停與繼續，Ctrl+F11 待機截圖，Ctrl+F12 顯示或隱藏。可改 F1 到 F12。右鍵點系統匣圖示可以停止。
 - 先錄短片檢查聲音與畫面。硬體加速優先嘗試 NVIDIA NVENC，初始化失敗改用 x264。沒有啟用收音時不建立音軌。
 
 ## 授權與相依套件
 
-[軟體物料清單（SBOM）](licenses/RustCap.cdx.json) · [第三方授權包](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap-notices.zip) · [驗證流程](licenses/README.md)
+[軟體物料清單（SBOM）](licenses/RustCap.cdx.json) · [第三方授權包](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap-notices.zip) · [驗證流程](licenses/README.md)
 
 執行 build.ps1 時會自動檢查授權及相依套件清單，未通過就停止建置。舊版標籤保留原始建置方式，請使用 main 分支取得檢查工具。
 

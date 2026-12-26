@@ -2,11 +2,11 @@
 
 ## Public beta
 
-The Windows x64 [release](https://github.com/HTMLExamShop/RustCap/releases/tag/v0.1.0-beta.1) was built from e78e54a09f1672b252aa74e450294367cacc6f78. The audit supplements are separate from the original executable and source archives.
+The Windows x64 [release](https://github.com/HTMLExamShop/RustCap/releases/tag/v0.1.0-beta.2) corresponds to the v0.1.0-beta.2 tag. The audit supplements are separate from the original executable and source archives.
 
 - [RustCap.cdx.json](RustCap.cdx.json) is the CycloneDX 1.6 inventory. Its root is RustCap. It covers the target-specific Cargo graph including transitive and build dependencies, vcpkg target ports, host tools and embedded assets. Build tools use excluded scope. File hashes describe input assets or crate archives, not individual pieces of machine code in the EXE.
-- [RustCap-notices.zip](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap-notices.zip) includes the app license, notices by package and the inventory. Keep the notices with redistributed builds. See [third-party details](../THIRD_PARTY.md).
-- [RustCap-dependencies.zip](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap-dependencies.zip) contains the original crate archives, three native source archives and vcpkg recipes. The separate notices supplement adds the upstream texts missing from the original notices directory.
+- [RustCap-notices.zip](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap-notices.zip) includes the app license, notices by package and the inventory. Keep the notices with redistributed builds. See [third-party details](../THIRD_PARTY.md).
+- [RustCap-dependencies.zip](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap-dependencies.zip) contains the original crate archives, three native source archives and vcpkg recipes. The separate notices supplement adds the upstream texts missing from the original notices directory.
 - The inventory does not enumerate installed Windows libraries, fonts read from the operating system, device drivers, system compilers, or Python development tools. A transitive dependency can be present in the graph without contributing code to the final program.
 
 ## Additional upstream notices

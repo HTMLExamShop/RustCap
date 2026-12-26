@@ -12,7 +12,7 @@
           "expression": "GPL-3.0-only"
         }
       ],
-      "version": "0.1.0",
+      "version": "0.1.0-beta.2",
       "properties": [
         {
           "name": "rustcap:target",
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7b41be0804ac668369c17846ea5ab43d2547e52fc296a4d77a1e1329787a57d0"
+          "content": "af170c0cc567e119971ece3f55ac07730457b70365f5d6ec60518d6160a521b1"
         }
       ]
     },

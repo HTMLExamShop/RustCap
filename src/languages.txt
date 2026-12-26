@@ -78,3 +78,11 @@ MP4 寫入失敗，請檢查磁碟空間|Write failed. Check disk space.|डि�
 無法產生檔名|Cannot create filename|फ़ाइल नाम त्रुटि|Error de nombre|خطأ في اسم الملف|Nom indisponible|ফাইল নাম ত্রুটি|Erro de nome|Nama file gagal|فائل نام غلط
 音訊裝置不支援浮點格式|Unsupported audio format|ऑडियो प्रारूप असमर्थित|Formato no compatible|تنسيق صوت غير مدعوم|Format non pris en charge|অডিও বিন্যাস অসমর্থিত|Formato incompatível|Format tidak didukung|آواز کی قسم ناموافق
 錄音裝置中斷|Audio disconnected|ऑडियो बाधित|Audio desconectado|انقطع الصوت|Audio déconnecté|অডিও বিচ্ছিন্ন|Áudio desconectado|Audio terputus|آواز منقطع
+僅錄音|Audio|ऑडियो|Audio|صوت|Audio|অডিও|Áudio|Audio|آواز
+錄音|Record|रिकॉर्ड|Grabar|تسجيل|Enreg.|রেকর্ড|Gravar|Rekam|ریکارڈ
+錄音完成|Audio saved|ऑडियो सहेजा गया|Audio guardado|تم حفظ الصوت|Audio enregistré|অডিও সংরক্ষিত|Áudio salvo|Audio disimpan|آواز محفوظ
+播放錄音|Play|चलाएँ|Escuchar|تشغيل|Écouter|চালান|Ouvir|Putar|چلائیں
+請開啟系統音或麥克風|Turn on system audio or microphone|आवाज़ या माइक चालू करें|Activa el audio o el micrófono|شغل الصوت أو الميكروفون|Activez le son ou le micro|শব্দ বা মাইক চালু করুন|Ative o áudio ou o microfone|Aktifkan audio atau mikrofon|آواز یا مائیک چلائیں
+儲存資料夾|Save folder|फ़ोल्डर|Carpeta de destino|مجلد الحفظ|Dossier de destination|ফোল্ডার|Pasta de destino|Folder tujuan|فولڈر
+自動建立「錄影」、「錄音」與「截圖」子資料夾。|Separate folders for video, audio and images.|वीडियो और ऑडियो और फ़ोटो अलग फ़ोल्डर में|Carpetas para vídeo, audio e imágenes.|مجلدات للفيديو والصوت والصور|Dossiers pour vidéos, sons et images.|ভিডিও অডিও ও ছবি আলাদা ফোল্ডারে|Pastas para vídeos, áudio e fotos.|Folder terpisah untuk video, audio dan foto.|ویڈیو اور آواز اور تصاویر الگ فولڈروں میں
+無法建立錄音檔|Cannot create audio file|ऑडियो सहेजना विफल|Error al crear audio|تعذر إنشاء الصوت|Création audio impossible|অডিও লেখা ব্যর্থ|Erro ao criar áudio|Gagal membuat audio|آواز محفوظ نہیں ہوئی

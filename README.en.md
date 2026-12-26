@@ -2,9 +2,13 @@
 
 A compact Windows 11 x64 screen recorder by HTMLExamShop. Record a screen, region or window to MP4, or save a PNG and copy it to the clipboard.
 
-[Download RustCap.exe · v0.1.0 Beta](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.1/RustCap.exe) · [繁體中文](README.md) · [Third-party components](THIRD_PARTY.md)
+[Download RustCap.exe · v0.1.0 Beta 2](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap.exe) · [繁體中文](README.md) · [Third-party components](THIRD_PARTY.md)
 
 ![RustCap toolbar](docs/english.png)
+
+## Audio only
+
+Choose Audio below the timer and enable system audio, microphone or both. Record without capturing the screen. Ctrl+F10 pauses or resumes and Ctrl+F9 stops. Stereo AAC recordings at 48 kHz are saved as M4A files in the 錄音 subfolder. The About panel links to the GitHub project.
 
 ## Quick start
 

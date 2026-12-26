@@ -437,14 +437,24 @@ impl App {
             1,
         );
         p.circle_filled(center - vec2(0., 15.), 9.5, WHITE);
-        text(&p, center + vec2(0., 12.), "錄製", 21., WHITE);
+        text(
+            &p,
+            center + vec2(0., 12.),
+            if self.mode == AUDIO_ONLY {
+                "錄音"
+            } else {
+                "錄製"
+            },
+            21.,
+            WHITE,
+        );
         if a.clicked() {
             self.begin(u.ctx(), false)
         }
         for (y, t) in [(34., "截圖"), (85., "暫停")] {
             let c = at(168., y);
             let rect = Rect::from_center_size(c, vec2(88., 37.));
-            let active = t == "截圖";
+            let active = t == "截圖" && self.mode != AUDIO_ONLY;
             let color = if active {
                 INK
             } else {
@@ -465,7 +475,7 @@ impl App {
         bold(&p, at(348., 33.), "00:00:00", 39.);
         drag_timer(u, Rect::from_center_size(at(348., 34.), vec2(204., 48.)));
         let area = Rect::from_center_size(at(348., 85.), vec2(239., 38.));
-        let modes = ["全螢幕", "自訂區域", "指定視窗"];
+        let modes = ["全螢幕", "自訂區域", "指定視窗", "僅錄音"];
         let resp = hit(u, area, "錄影範圍");
         pill(&p, area, resp.hovered());
         if self.mode == 0 && lang::chinese() {
@@ -497,11 +507,20 @@ impl App {
         text(
             &p,
             at(406., 85.),
-            &format!("{}×{}", self.o.a.w, self.o.a.h),
+            &if self.mode == AUDIO_ONLY {
+                "M4A".to_string()
+            } else {
+                format!("{}×{}", self.o.a.w, self.o.a.h)
+            },
             TITLE_SIZE,
             INK,
         );
         let id = u.id().with("scope");
+        if std::env::var_os("RUSTCAP_UI_CHECK").is_some()
+            && std::env::var_os("RUSTCAP_SCOPE_CHECK").is_some()
+        {
+            u.memory_mut(|m| m.open_popup(id));
+        }
         if resp.clicked() {
             u.memory_mut(|m| m.toggle_popup(id))
         }
@@ -512,6 +531,8 @@ impl App {
             AboveOrBelow::Above,
             PopupCloseBehavior::CloseOnClick,
             |u| {
+                u.spacing_mut().item_spacing.y = 1.;
+                u.spacing_mut().button_padding.y = 0.;
                 for (i, v) in modes.iter().enumerate() {
                     if u.selectable_label(
                         self.mode == i,
@@ -521,7 +542,11 @@ impl App {
                     {
                         self.old_mode = self.mode;
                         self.mode = i;
-                        if i == 0 {
+                        self.warning = false;
+                        self.saved = None;
+                        if i == AUDIO_ONLY {
+                            self.status.clear();
+                        } else if i == 0 {
                             self.o.a = full();
                             self.status.clear()
                         } else {
@@ -546,6 +571,10 @@ impl App {
         .enumerate()
         {
             let y = 24. + i as f32 * 36.;
+            if i == 2 && self.mode == AUDIO_ONLY {
+                text(&p, at(566., y), "AAC · 48 kHz", 15., INK);
+                continue;
+            }
             let a = hit(
                 u,
                 Rect::from_center_size(at(562., y), vec2(154., 33.)),

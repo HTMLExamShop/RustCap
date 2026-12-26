@@ -15,6 +15,7 @@ use std::{
 };
 use worker::{Cmd, Options, record, verify};
 const TITLE_SIZE: f32 = 21.;
+const AUDIO_ONLY: usize = 3;
 const UI_SCALE: f32 = 0.70;
 const SETTINGS_SCALE: f32 = UI_SCALE * 1.5;
 const BLUE: Color32 = Color32::from_rgb(19, 95, 195);
@@ -239,7 +240,13 @@ impl App {
         let root = o.root.to_string_lossy().to_string();
         let mut app = Self {
             o,
-            mode: 0,
+            mode: if std::env::var_os("RUSTCAP_UI_CHECK").is_some()
+                && std::env::var_os("RUSTCAP_AUDIO_CHECK").is_some()
+            {
+                AUDIO_ONLY
+            } else {
+                0
+            },
             tray,
             keys,
             status,
@@ -299,6 +306,18 @@ impl App {
         self.settings = None;
         self.saved = None;
         self.status.clear();
+        if self.mode == AUDIO_ONLY {
+            self.warning = false;
+            if pic {
+                return;
+            }
+            if !self.o.system && !self.o.mic {
+                self.status = "請開啟系統音或麥克風".into();
+                return;
+            }
+            self.start();
+            return;
+        }
         self.tray.set_capture_exclusion(true);
         if !self.tray.exclude && !self.tray.ok {
             self.status = "無法排除工具列且系統匣不可用".into();
@@ -324,7 +343,8 @@ impl App {
         let (tx, rx) = mpsc::channel();
         let (send, ready) = mpsc::channel();
         let o = self.o.clone();
-        let job = std::thread::spawn(move || record(o, rx, send));
+        let audio_only = self.mode == AUDIO_ONLY;
+        let job = std::thread::spawn(move || record(o, audio_only, rx, send));
         self.rec = Some(Recording {
             tx,
             ready,
@@ -449,6 +469,13 @@ impl App {
                     .color(DARK),
             );
             u.add_space(7.);
+            u.hyperlink_to(
+                RichText::new("github.com/HTMLExamShop/RustCap")
+                    .color(Color32::from_rgb(0, 49, 130))
+                    .underline(),
+                "https://github.com/HTMLExamShop/RustCap",
+            );
+            u.add_space(6.);
             if button(u, "返回", 100., BLUE) || u.input(|i| i.key_pressed(Key::Escape)) {
                 self.about = false;
             }
@@ -543,7 +570,7 @@ impl App {
                         }
                     }
                     _ => {
-                        u.label(tr("影片和截圖的儲存位置"));
+                        u.label(tr("儲存資料夾"));
                         u.add_space(6.);
                         u.horizontal(|u| {
                             u.add(TextEdit::singleline(&mut self.root).desired_width(292.));
@@ -556,7 +583,7 @@ impl App {
                             }
                         });
                         u.add_space(10.);
-                        u.label(tr("自動建立「錄影」與「截圖」兩個子資料夾。"));
+                        u.label(tr("自動建立「錄影」、「錄音」與「截圖」子資料夾。"));
                         u.label(tr("檔名使用錄製日期與時間。"));
                     }
                 }
@@ -770,7 +797,7 @@ impl eframe::App for App {
             }
             3 => self.begin(ctx, true),
             4 => {
-                if self.tray.exclude || self.rec.is_none() {
+                if self.mode == AUDIO_ONLY || self.tray.exclude || self.rec.is_none() {
                     self.hide(ctx, self.hidden.is_none());
                 }
                 ctx.send_viewport_cmd(V::Minimized(false))
@@ -794,7 +821,12 @@ impl eframe::App for App {
                     Ok(Ok(p)) => {
                         self.notice = Instant::now();
                         self.saved = Some(p);
-                        "錄影完成".into()
+                        if self.mode == AUDIO_ONLY {
+                            "錄音完成"
+                        } else {
+                            "錄影完成"
+                        }
+                        .into()
                     }
                     Ok(Err(e)) => e,
                     Err(_) => "錄影程序意外中止".into(),
@@ -828,7 +860,7 @@ impl eframe::App for App {
         let size = if recording {
             vec2(323., 96.)
         } else if self.about {
-            vec2(354., 308.)
+            vec2(354., 342.)
         } else if self.settings.is_some() {
             vec2(430., 372.)
         } else {
@@ -923,7 +955,9 @@ impl eframe::App for App {
                     u.label(line);
                     if let Some(p) = &self.saved {
                         u.horizontal(|u| {
-                            let action = if p.extension().is_some_and(|v| v == "mp4") {
+                            let action = if p.extension().is_some_and(|v| v == "m4a") {
+                                "播放錄音"
+                            } else if p.extension().is_some_and(|v| v == "mp4") {
                                 "播放影片"
                             } else {
                                 "開啟圖片"

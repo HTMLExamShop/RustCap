@@ -78,3 +78,11 @@ MP4 寫入失敗，請檢查磁碟空間|Write failed. Check disk space.| 
 無法產生檔名|Cannot create filename|  |Error de nombre|   |Nom indisponible|  |Erro de nome|Nama file gagal|  
 音訊裝置不支援浮點格式|Unsupported audio format|  |Formato no compatible|   |Format non pris en charge|  |Formato incompatível|Format tidak didukung|   
 錄音裝置中斷|Audio disconnected| |Audio desconectado| |Audio déconnecté| |Áudio desconectado|Audio terputus| 
+僅錄音|Audio||Audio||Audio||Áudio|Audio|
+錄音|Record||Grabar||Enreg.||Gravar|Rekam|
+錄音完成|Audio saved|  |Audio guardado|  |Audio enregistré| |Áudio salvo|Audio disimpan| 
+播放錄音|Play||Escuchar||Écouter||Ouvir|Putar|
+請開啟系統音或麥克風|Turn on system audio or microphone|    |Activa el audio o el micrófono|   |Activez le son ou le micro|    |Ative o áudio ou o microfone|Aktifkan audio atau mikrofon|   
+儲存資料夾|Save folder||Carpeta de destino| |Dossier de destination||Pasta de destino|Folder tujuan|
+自動建立「錄影」、「錄音」與「截圖」子資料夾。|Separate folders for video, audio and images.|       |Carpetas para vídeo, audio e imágenes.|   |Dossiers pour vidéos, sons et images.|     |Pastas para vídeos, áudio e fotos.|Folder terpisah untuk video, audio dan foto.|       
+無法建立錄音檔|Cannot create audio file|  |Error al crear audio|  |Création audio impossible|  |Erro ao criar áudio|Gagal membuat audio|   

@@ -351,7 +351,7 @@ mod tests {
                     tx.send(c).unwrap();
                 }
             });
-            let result = record(opts, rx, send);
+            let result = record(opts, false, rx, send);
             DestroyWindow(w);
             let file = result.unwrap();
             controller.join().unwrap();
