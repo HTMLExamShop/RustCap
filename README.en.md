@@ -4,7 +4,7 @@ A compact Windows 11 x64 screen recorder by HTMLExamShop. Record a screen, regio
 
 [Download RustCap.exe · v0.1.0 Beta 3](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.3/RustCap.exe) · [繁體中文](README.md) · [Third-party components](THIRD_PARTY.md)
 
-![RustCap toolbar](docs/english.png)
+![RustCap toolbar](docs/v0.1.0-beta.3/english.png)
 
 ## Audio only
 

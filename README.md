@@ -4,7 +4,7 @@ Windows 11 x64 螢幕錄影、錄音與截圖工具。由 HTML 考題小舖開�
 
 [下載 RustCap.exe（v0.1.0 Beta 3）](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.3/RustCap.exe) · [English](README.en.md) · [第三方元件](THIRD_PARTY.md)
 
-![RustCap 工具列](docs/toolbar.png)
+![RustCap 工具列](docs/v0.1.0-beta.3/toolbar.png)
 
 下載單一 EXE 即可執行，無需安裝 FFmpeg。版本尚未簽章。請從本專案的 Releases 下載，並使用 Get-FileHash 核對 SHA256SUMS.txt。
 
