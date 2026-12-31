@@ -419,7 +419,7 @@ impl App {
                 y: b.min(y),
                 w: (a - x).abs(),
                 h: (b - y).abs(),
-                win: 0,
+                ..Default::default()
             };
             if self.mode == 1 {
                 if let Some(o) = &self.overlay {

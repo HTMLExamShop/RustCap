@@ -10,6 +10,7 @@ pub struct Area {
     pub w: i32,
     pub h: i32,
     pub win: isize,
+    pub page: isize,
 }
 pub fn full() -> Area {
     unsafe {
@@ -18,7 +19,7 @@ pub fn full() -> Area {
             y: 0,
             w: GetSystemMetrics(0),
             h: GetSystemMetrics(1),
-            win: 0,
+            ..Default::default()
         }
     }
 }
@@ -39,6 +40,7 @@ pub struct Grab {
     bmp: HBITMAP,
     prev: HGDIOBJ,
     bits: *mut u8,
+    surface: (i32, i32),
 }
 impl Drop for Grab {
     fn drop(&mut self) {
@@ -50,18 +52,52 @@ impl Drop for Grab {
         }
     }
 }
+// Exclude Chromium's one-pixel rounded-out edge at fractional DPI.
+pub fn page_rect(child: HWND) -> Option<RECT> {
+    let mut r = window_rect(child).ok()?;
+    if unsafe { IsWindowVisible(child) } == 0 || r.right - r.left < 18 || r.bottom - r.top < 18 {
+        return None;
+    }
+    r.left += 1;
+    r.top += 1;
+    r.right -= 1;
+    r.bottom -= 1;
+    Some(r)
+}
+
+fn window_rect(h: HWND) -> Result<RECT, String> {
+    let mut rect = RECT::default();
+    if unsafe { IsIconic(h) != 0 || GetWindowRect(h, &mut rect) == 0 } {
+        return Err("視窗已關閉、最小化或改變大小".into());
+    }
+    Ok(rect)
+}
+
 impl Grab {
     pub fn new(a: Area) -> Result<Self, String> {
         unsafe {
             if a.w < 2 || a.h < 2 || a.w > 16384 || a.h > 16384 {
                 return Err("範圍大小無效".into());
             }
+            if a.win == 0 && a.page != 0 {
+                return Err("範圍大小無效".into());
+            }
+            let surface = if a.page == 0 {
+                (a.w, a.h)
+            } else {
+                let r = window_rect(a.win as HWND)?;
+                let (w, h) = (r.right - r.left, r.bottom - r.top);
+                if !(a.w..=16384).contains(&w) || !(a.h..=16384).contains(&h) {
+                    return Err("範圍大小無效".into());
+                }
+                (w, h)
+            };
             let dc = GetDC(nil());
             let mem = CreateCompatibleDC(dc);
             let mut info: BITMAPINFO = zeroed();
             info.bmiHeader.biSize = size_of::<BITMAPINFOHEADER>() as _;
-            info.bmiHeader.biWidth = a.w;
-            info.bmiHeader.biHeight = -a.h;
+            info.bmiHeader.biWidth = surface.0;
+            info.bmiHeader.biHeight = -surface.1;
             info.bmiHeader.biPlanes = 1;
             info.bmiHeader.biBitCount = 32;
             let mut ptr = nil();
@@ -74,6 +110,7 @@ impl Grab {
                 bmp,
                 prev,
                 bits: ptr.cast(),
+                surface,
             };
             if prev.is_null() || ptr.is_null() {
                 return Err("無法建立畫面緩衝區".into());
@@ -84,20 +121,50 @@ impl Grab {
     pub fn frame(&mut self, cursor: bool) -> Result<&[u8], String> {
         unsafe {
             let mut a = self.a;
+            let mut offset = 0;
             if a.win != 0 {
                 let h = a.win as HWND;
-                let mut r = zeroed();
-                if IsIconic(h) != 0
-                    || GetWindowRect(h, &mut r) == 0
-                    || r.right - r.left != a.w
-                    || r.bottom - r.top != a.h
-                {
+                let r = window_rect(h)?;
+                if (r.right - r.left, r.bottom - r.top) != self.surface {
                     return Err("視窗已關閉、最小化或改變大小".into());
+                }
+                let mut crop = r;
+                if a.page != 0 {
+                    let child = a.page as HWND;
+                    crop = page_rect(child).ok_or("網頁範圍已變更，請重新選取")?;
+                    if IsChild(h, child) == 0
+                        || crop.right - crop.left != a.w
+                        || crop.bottom - crop.top != a.h
+                        || crop.left < r.left
+                        || crop.top < r.top
+                        || crop.right > r.right
+                        || crop.bottom > r.bottom
+                    {
+                        return Err("網頁範圍已變更，請重新選取".into());
+                    }
                 }
                 a.x = r.left;
                 a.y = r.top;
-                if PrintWindow(h, self.mem, 0) == 0 {
+                offset = ((crop.top - r.top) as usize * self.surface.0 as usize
+                    + (crop.left - r.left) as usize)
+                    * 4;
+                // Ask the top-level compositor to paint. The renderer HWND
+                // itself is only an accessibility/input surface in Chromium.
+                const PW_RENDERFULLCONTENT: u32 = 2;
+                if PrintWindow(h, self.mem, PW_RENDERFULLCONTENT) == 0 {
                     return Err("此視窗不支援擷取".into());
+                }
+                // Reject a tab switch or layout change during painting.
+                if a.page != 0 {
+                    let end = window_rect(h)?;
+                    let after = page_rect(a.page as HWND).ok_or("網頁範圍已變更，請重新選取")?;
+                    if after.left - end.left != crop.left - r.left
+                        || after.top - end.top != crop.top - r.top
+                        || after.right - after.left != a.w
+                        || after.bottom - after.top != a.h
+                    {
+                        return Err("網頁範圍已變更，請重新選取".into());
+                    }
                 }
             } else if BitBlt(
                 self.mem,
@@ -137,6 +204,19 @@ impl Grab {
                 }
             }
             GdiFlush();
+            if a.page != 0 {
+                // Compact top-down BGRA rows in place. Each destination
+                // starts at or before its validated source and may overlap.
+                let stride = self.surface.0 as usize * 4;
+                let row = a.w as usize * 4;
+                for y in 0..a.h as usize {
+                    std::ptr::copy(
+                        self.bits.add(offset + y * stride),
+                        self.bits.add(y * row),
+                        row,
+                    );
+                }
+            }
             Ok(std::slice::from_raw_parts(
                 self.bits,
                 a.w as usize * a.h as usize * 4,
@@ -271,6 +351,7 @@ mod tests {
                 w: 320,
                 h: 180,
                 win: w as isize,
+                ..Default::default()
             };
             let mut g = Grab::new(a).unwrap();
             let frame = g.frame(false).unwrap();
@@ -330,6 +411,7 @@ mod tests {
                     w: 320,
                     h: 180,
                     win: w as isize,
+                    ..Default::default()
                 },
                 system: false,
                 mic: false,

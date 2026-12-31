@@ -2,7 +2,7 @@
 
 Windows 11 x64 螢幕錄影、錄音與截圖工具。由 HTML 考題小舖開發，採用 Rust、FFmpeg 與 GPLv3 授權。
 
-[下載 RustCap.exe（v0.1.0 Beta 2）](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap.exe) · [English](README.en.md) · [第三方元件](THIRD_PARTY.md)
+[下載 RustCap.exe（v0.1.0 Beta 3）](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.3/RustCap.exe) · [English](README.en.md) · [第三方元件](THIRD_PARTY.md)
 
 ![RustCap 工具列](docs/toolbar.png)
 
@@ -16,6 +16,12 @@ Windows 11 x64 螢幕錄影、錄音與截圖工具。由 HTML 考題小舖開�
 
 在計時器下方選「僅錄音」，開啟系統音、麥克風或兩者，按「錄音」開始。可用 Ctrl+F10 暫停或繼續、Ctrl+F9 停止。音訊以 M4A（AAC，48 kHz，雙聲道）存入共用位置下的「錄音」資料夾。此模式不擷取畫面，截圖與游標控制停用。按右上角的 ⓘ 可前往 GitHub 專案。
 
+## 智慧選取視窗
+
+選擇「指定視窗」，將滑鼠移到 Chrome 網頁內即可只選可見內容。移到分頁列、網址列或標題列，或按住 Shift 再點選，即可選取整個視窗。藍框與提示會顯示目前範圍，Esc 取消。錄影與截圖共用選取結果。
+
+若瀏覽器沒有提供可辨識的網頁區域，會選取整窗。網頁內容邊緣內縮一像素，避免擷取瀏覽器細框。移動視窗會跟隨，切換分頁、改變尺寸或最小化可能中止錄影，請重新選取。
+
 ## 操作
 
 - 從計時器下方選擇主螢幕、自訂區域或指定視窗。自訂區域可拖曳框選，放開後保留藍白框線。框線位於選區外側，不攔截點擊。停止錄影後框線自動消失，保留選區，下次錄影時重新顯示。指定視窗時，游標下的視窗會保持原亮度並顯示藍框，其餘區域變暗。按一下選取，Esc 取消。按住頂端六點握把附近的空白區域的任一位置，即可移動工具列或設定視窗。待機及錄影時也可拖曳計時器。
@@ -26,7 +32,7 @@ Windows 11 x64 螢幕錄影、錄音與截圖工具。由 HTML 考題小舖開�
 
 ## 授權與相依套件
 
-[軟體物料清單（SBOM）](licenses/RustCap.cdx.json) · [第三方授權包](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.2/RustCap-notices.zip) · [驗證流程](licenses/README.md)
+[軟體物料清單（SBOM）](licenses/RustCap.cdx.json) · [第三方授權包](https://github.com/HTMLExamShop/RustCap/releases/download/v0.1.0-beta.3/RustCap-notices.zip) · [驗證流程](licenses/README.md)
 
 執行 build.ps1 時會自動檢查授權及相依套件清單，未通過就停止建置。舊版標籤保留原始建置方式，請使用 main 分支取得檢查工具。
 

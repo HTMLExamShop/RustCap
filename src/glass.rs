@@ -151,14 +151,14 @@ fn text(p: &Painter, at: Pos2, t: &str, sz: f32, c: Color32) {
         c,
     );
 }
-fn bold(p: &Painter, at: Pos2, t: &str, sz: f32) {
+fn bold(p: &Painter, at: Pos2, t: &str, sz: f32) -> Rect {
     let family = FontFamily::Name("digits".into());
     let f = if p.ctx().fonts(|f| f.families().contains(&family)) {
         family
     } else {
         FontFamily::Proportional
     };
-    p.text(at, Align2::CENTER_CENTER, t, FontId::new(sz, f), INK);
+    p.text(at, Align2::CENTER_CENTER, t, FontId::new(sz, f), INK)
 }
 fn icon(p: &Painter, c: Pos2, name: &str, color: Color32) {
     let s = Stroke::new(1.85_f32, color);
@@ -328,12 +328,21 @@ pub(super) fn drag_bar(u: &mut Ui, title: &str, mini: bool) {
     let left = pos2(r.left() + if main { 28. } else { 13. }, cy);
     icon(p, left, "logo", SKY);
     if title == "RustCap" {
-        bold(
+        let name = bold(
             p,
             left + vec2(if main { 66. } else { 51. }, -1.),
             title,
             if main { TITLE_SIZE } else { 16. },
-        )
+        );
+        if main {
+            p.text(
+                pos2(name.right() + 10., cy + 1.),
+                Align2::LEFT_CENTER,
+                concat!("v", env!("CARGO_PKG_VERSION")),
+                FontId::proportional(15.),
+                Color32::from_rgb(39, 72, 122),
+            );
+        }
     } else {
         text(p, left + vec2(69., 0.), title, 17., INK)
     }
@@ -491,7 +500,11 @@ impl App {
                 },
                 85.,
             ),
-            modes[self.mode],
+            if self.mode == 2 && self.o.a.page != 0 {
+                "網頁內容"
+            } else {
+                modes[self.mode]
+            },
             TITLE_SIZE,
             INK,
         );

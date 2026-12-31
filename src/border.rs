@@ -118,7 +118,7 @@ mod tests {
             y: -12000,
             w: 321,
             h: 183,
-            win: 0,
+            ..Default::default()
         };
         let frame = Border::show(a).unwrap();
         let w = frame.0;
